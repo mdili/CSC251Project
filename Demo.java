@@ -7,110 +7,73 @@ public class Demo
 {
    public static void main(String[] args) throws IOException
    {
-ArrayList<Policy> policies = new ArrayList<Policy>();
+      ArrayList<Policy> policies = new ArrayList<Policy>();
 
-File file = new File("PolicyInformation.txt");
-Scanner inputFile = new Scanner(file);
+      File file = new File("PolicyInformation.txt");
+      Scanner inputFile = new Scanner(file);
 
-while (inputFile.hasNext())
-{
-   int policyNumber = inputFile.nextInt();
-   inputFile.nextLine();
+      while (inputFile.hasNext())
+      {
+         int policyNumber = inputFile.nextInt();
+         inputFile.nextLine();
 
-   String providerName = inputFile.nextLine();
-   String firstName = inputFile.nextLine();
-   String lastName = inputFile.nextLine();
+         String providerName = inputFile.nextLine();
+         String firstName = inputFile.nextLine();
+         String lastName = inputFile.nextLine();
 
-   int age = inputFile.nextInt();
-   inputFile.nextLine();
+         int age = inputFile.nextInt();
+         inputFile.nextLine();
 
-   String smokingStatus = inputFile.nextLine();
+         String smokingStatus = inputFile.nextLine();
 
-   double height = inputFile.nextDouble();
-   double weight = inputFile.nextDouble();
+         double height = inputFile.nextDouble();
+         double weight = inputFile.nextDouble();
 
-   Policy policy = new Policy(policyNumber,
-                              providerName,
-                              firstName,
-                              lastName,
-                              age,
-                              smokingStatus,
-                              height,
-                              weight);
+         if (inputFile.hasNextLine())
+         {
+            inputFile.nextLine();
+         }
 
-   policies.add(policy);
-}
+         PolicyHolder holder = new PolicyHolder(firstName,
+                                                lastName,
+                                                age,
+                                                smokingStatus,
+                                                height,
+                                                weight);
 
-inputFile.close();
+         Policy policy = new Policy(policyNumber,
+                                    providerName,
+                                    holder);
 
-int smokers = 0;
-int nonSmokers = 0;
+         policies.add(policy);
+      }
 
-for (Policy policy : policies)
-{
-   System.out.println("Policy Number: " +
-                      policy.getPolicyNumber());
-   System.out.println();
+      inputFile.close();
 
-   System.out.println("Provider Name: " +
-                      policy.getProviderName());
-   System.out.println();
+      int smokers = 0;
+      int nonSmokers = 0;
 
-   System.out.println("Policyholder's First Name: " +
-                      policy.getFirstName());
-   System.out.println();
+      for (Policy policy : policies)
+      {
+         System.out.println(policy);
+         System.out.println();
 
-   System.out.println("Policyholder's Last Name: " +
-                      policy.getLastName());
-   System.out.println();
+         if (policy.getPolicyHolder().getSmokingStatus().equalsIgnoreCase("smoker"))
+         {
+            smokers++;
+         }
+         else
+         {
+            nonSmokers++;
+         }
+      }
 
-   System.out.println("Policyholder's Age: " +
-                      policy.getAge());
-   System.out.println();
+      System.out.println("There were " + Policy.getPolicyCount() + " Policy objects created.");
+      System.out.println();
 
-   System.out.println(
-      "Policyholder's Smoking Status (smoker/non-smoker): "
-      + policy.getSmokingStatus());
-   System.out.println();
+      System.out.println("The number of policies with a smoker is: " + smokers);
+      System.out.println();
 
-   System.out.printf(
-      "Policyholder's Height: %.1f inches%n",
-      policy.getHeight());
-   System.out.println();
-
-   System.out.printf(
-      "Policyholder's Weight: %.1f pounds%n",
-      policy.getWeight());
-   System.out.println();
-
-   System.out.printf(
-      "Policyholder's BMI: %.2f%n",
-      policy.calculateBMI());
-   System.out.println();
-
-   System.out.printf(
-      "Policy Price: $%.2f%n",
-      policy.calculatePrice());
-   System.out.println();
-   System.out.println();
-
-   if (policy.getSmokingStatus()
-             .equalsIgnoreCase("smoker"))
-   {
-      smokers++;
-   }
-   else
-   {
-      nonSmokers++;
-   }
-}
-
-System.out.println(
-   "The number of policies with a smoker is: "
-   + smokers);
-
-System.out.println(
-   "The number of policies with a non-smoker is: "
-   + nonSmokers);
+      System.out.println("The number of policies with a non-smoker is: " + nonSmokers);
    }
 }
