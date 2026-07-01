@@ -2,12 +2,9 @@ public class Policy
 {
    private int policyNumber;
    private String providerName;
-   private String firstName;
-   private String lastName;
-   private int age;
-   private String smokingStatus;
-   private double height;
-   private double weight;
+   private PolicyHolder policyHolder;
+
+   private static int policyCount = 0;
 
    /**
       No-arg constructor.
@@ -16,36 +13,31 @@ public class Policy
    {
       policyNumber = 0;
       providerName = "";
-      firstName = "";
-      lastName = "";
-      age = 0;
-      smokingStatus = "";
-      height = 0.0;
-      weight = 0.0;
+      policyHolder = new PolicyHolder();
+      policyCount++;
    }
 
    /**
       Constructor.
       @param policyNumber The policy number.
       @param providerName The provider name.
-      @param firstName The policyholder's first name.
-      @param lastName The policyholder's last name.
-      @param age The policyholder's age.
-      @param smokingStatus The policyholder's smoking status.
-      @param height The policyholder's height in inches.
-      @param weight The policyholder's weight in pounds.
+      @param policyHolder The policy holder.
    */
-   public Policy(int policyNumber, String providerName, String firstName, String lastName,
-                 int age, String smokingStatus, double height, double weight)
+   public Policy(int policyNumber, String providerName, PolicyHolder policyHolder)
    {
       this.policyNumber = policyNumber;
       this.providerName = providerName;
-      this.firstName = firstName;
-      this.lastName = lastName;
-      this.age = age;
-      this.smokingStatus = smokingStatus;
-      this.height = height;
-      this.weight = weight;
+
+      // Make a copy of the PolicyHolder for security
+      this.policyHolder = new PolicyHolder(
+         policyHolder.getFirstName(),
+         policyHolder.getLastName(),
+         policyHolder.getAge(),
+         policyHolder.getSmokingStatus(),
+         policyHolder.getHeight(),
+         policyHolder.getWeight());
+
+      policyCount++;
    }
 
    /**
@@ -67,66 +59,27 @@ public class Policy
    }
 
    /**
-      Gets the first name.
-      @return The policyholder's first name.
+      Gets the policy holder.
+      @return A copy of the policy holder.
    */
-   public String getFirstName()
+   public PolicyHolder getPolicyHolder()
    {
-      return firstName;
+      return new PolicyHolder(
+         policyHolder.getFirstName(),
+         policyHolder.getLastName(),
+         policyHolder.getAge(),
+         policyHolder.getSmokingStatus(),
+         policyHolder.getHeight(),
+         policyHolder.getWeight());
    }
 
    /**
-      Gets the last name.
-      @return The policyholder's last name.
+      Gets the number of Policy objects created.
+      @return The number of Policy objects.
    */
-   public String getLastName()
+   public static int getPolicyCount()
    {
-      return lastName;
-   }
-
-   /**
-      Gets the age.
-      @return The policyholder's age.
-   */
-   public int getAge()
-   {
-      return age;
-   }
-
-   /**
-      Gets the smoking status.
-      @return The policyholder's smoking status.
-   */
-   public String getSmokingStatus()
-   {
-      return smokingStatus;
-   }
-
-   /**
-      Gets the height.
-      @return The policyholder's height.
-   */
-   public double getHeight()
-   {
-      return height;
-   }
-
-   /**
-      Gets the weight.
-      @return The policyholder's weight.
-   */
-   public double getWeight()
-   {
-      return weight;
-   }
-
-   /**
-      Calculates the BMI.
-      @return The policyholder's BMI.
-   */
-   public double calculateBMI()
-   {
-      return (weight * 703) / (height * height);
+      return policyCount;
    }
 
    /**
@@ -137,21 +90,33 @@ public class Policy
    {
       double price = 600.00;
 
-      if (age > 50)
+      if (policyHolder.getAge() > 50)
       {
          price += 75.00;
       }
 
-      if (smokingStatus.equalsIgnoreCase("smoker"))
+      if (policyHolder.getSmokingStatus().equalsIgnoreCase("smoker"))
       {
          price += 100.00;
       }
 
-      if (calculateBMI() > 35)
+      if (policyHolder.calculateBMI() > 35)
       {
-         price += (calculateBMI() - 35) * 20;
+         price += (policyHolder.calculateBMI() - 35) * 20;
       }
 
       return price;
+   }
+
+   /**
+      Returns the policy information.
+      @return A formatted string.
+   */
+   public String toString()
+   {
+      return "Policy Number: " + policyNumber +
+             "\n\nProvider Name: " + providerName +
+             "\n\n" + policyHolder.toString() +
+             "\nPolicy Price: $" + String.format("%.2f", calculatePrice());
    }
 }
